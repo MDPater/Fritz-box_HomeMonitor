@@ -1,0 +1,17 @@
+{
+    "name": "history",
+    "list": [
+        {
+            "device": "Max Iphone",
+            "ip": "10.0.0.3",
+            "Connected_at": "2023-04-01T10:00:00Z",
+            "disconnected_at": "2023-04-01T10:05:00Z"
+        },
+        {
+            "device": "Max Macbook",
+            "ip": "10.0.0.4",
+            "Connected_at": "2023-04-01T10:05:00Z",
+            "disconnected_at": null
+        }
+    ]
+}
