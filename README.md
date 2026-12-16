@@ -1,4 +1,4 @@
-# 📡 FRITZ!Box Device Monitor
+# 📡 FRITZ!Box Home Monitor
 
 A lightweight Node.js application that connects to your FRITZ!Box, periodically polls connected devices and displays them on a local webpage.
 

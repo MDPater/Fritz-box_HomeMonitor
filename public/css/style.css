@@ -1,0 +1,95 @@
+/* General */
+body {
+    background-color: #f5f6f8;
+    color: #212529;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Statistics */
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    height: 100%;
+}
+
+.stat-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* Device Cards */
+.device-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 18px;
+    height: 100%;
+    transition: box-shadow 0.2s ease;
+}
+
+.device-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.device-name {
+    font-size: 1.05rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.device-info {
+    font-size: 0.85rem;
+    color: #6c757d;
+    overflow-wrap: anywhere;
+}
+
+.device-info strong {
+    color: #343a40;
+    font-weight: 500;
+}
+
+/* Status */
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.status-online {
+    background-color: #198754;
+}
+
+.status-offline {
+    background-color: #dc3545;
+}
+
+/* Footer */
+footer {
+    font-size: 0.85rem;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-value {
+        font-size: 1.7rem;
+    }
+}

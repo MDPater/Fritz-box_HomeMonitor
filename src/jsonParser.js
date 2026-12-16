@@ -2,17 +2,19 @@
  * JSON Parser and Device Polling
  *
  * Retrieves devices from the FRITZ!Box,
- * filters them and prepares the data.
+ * filters them and saves the data to JSON.
  */
 
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile, rename } from "node:fs/promises";
 import { getActiveDevices } from "./fritzbox.js";
 
 // Configuration
 const POLL_INTERVAL = Number(process.env.POLL_INTERVAL) || 900000;
 
-// exclude.json is located in the project root
+// File locations
 const EXCLUDE_FILE = new URL("../data/exclude.json", import.meta.url);
+const DEVICES_FILE = new URL("../data/devices.json", import.meta.url);
+const TEMP_FILE = new URL("../data/devices.tmp.json", import.meta.url);
 
 
 // Load exclusion configuration
@@ -71,7 +73,6 @@ export async function parseDevices(rawDevices) {
             continue;
         }
 
-        // Keep device
         filteredDevices.push({
             hostname,
             mac: device.mac,
@@ -94,7 +95,26 @@ export async function parseDevices(rawDevices) {
 }
 
 
-// Retrieve and parse devices
+// Save current device data to JSON
+async function saveDevices(data) {
+
+    try {
+        const json = JSON.stringify(data, null, 4);
+
+        await writeFile(TEMP_FILE, json, "utf-8");
+
+        await rename(TEMP_FILE, DEVICES_FILE);
+
+        console.log("[POLL] devices.json updated.");
+
+    } catch (error) {
+        console.error("[POLL] Could not save devices.json:", error.message);
+        throw error;
+    }
+}
+
+
+// Retrieve, parse and save devices
 export async function pollDevices() {
 
     console.log("\n[POLL] Starting device poll...");
@@ -102,6 +122,8 @@ export async function pollDevices() {
     const rawDevices = await getActiveDevices();
 
     const parsedData = await parseDevices(rawDevices);
+
+    await saveDevices(parsedData);
 
     console.log("[POLL] Poll completed.");
     console.log(`[POLL] Registered: ${parsedData.totalRegistered}`);
@@ -138,7 +160,6 @@ export function startPolling(onUpdate, onError = console.error) {
         }
     }
 
-    // Run immediately
     runPoll();
 
     console.log(

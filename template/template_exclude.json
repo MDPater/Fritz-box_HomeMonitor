@@ -1,0 +1,16 @@
+{
+    "hostnames": [
+        "PC",
+        "ESP",
+        "Alexa",
+        "Fire",
+        "Apple",
+        "Echo",
+        "Mac",
+        "Air"
+    ],
+    "connectionTypes": [
+        "Ethernet",
+        "Unknown"
+    ]
+}
