@@ -17,22 +17,32 @@ import express from "express";
 import { readFile } from "node:fs/promises";
 import { startPolling } from "./jsonParser.js";
 
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Data files
+const DEVICES_FILE = path.join(__dirname, "../data/devices.json");
+const HISTORY_FILE = path.join(__dirname, "../data/history.json");
+
+// Frontend
+const PUBLIC_DIR = path.join(__dirname, "../public");
+const INDEX_FILE = path.join(PUBLIC_DIR, "index.html");
+
 // Configuration
 const app = express();
 const PORT = Number(process.env.WEB_PORT) || 3000;
 
-// File locations
-const DEVICES_FILE = new URL("./data/devices.json", import.meta.url);
-const HISTORY_FILE = new URL("./data/history.json", import.meta.url);
 
-import { fileURLToPath } from "node:url";
-
-const PUBLIC_DIR = fileURLToPath(
-    new URL("./public/index.html", import.meta.url)
-);
-
-// Serve frontend
+// Serve frontend files (CSS, JS, images)
 app.use(express.static(PUBLIC_DIR));
+
+// Homepage
+app.get("/", (req, res) => {
+    res.sendFile(INDEX_FILE);
+});
 
 
 // Read JSON file

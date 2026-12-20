@@ -96,3 +96,23 @@ export async function getActiveDevices() {
 
     return devices.filter(device => device.active);
 }
+
+// Retrieve the mesh topology path
+export async function getMeshListPath() {
+    try {
+        await connect();
+
+        const hosts = fritzbox.services[HOSTS_SERVICE];
+
+        const response =
+            await hosts.actions["X_AVM-DE_GetMeshListPath"]();
+
+        console.log("[FRITZ!Box] Mesh list path:", response);
+
+        return response;
+
+    } catch (error) {
+        console.error("[FRITZ!Box] Could not retrieve mesh path:", error.message);
+        return null;
+    }
+}
