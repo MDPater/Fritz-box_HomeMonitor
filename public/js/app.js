@@ -19,7 +19,6 @@ const totalOnline = document.getElementById("totalOnline");
 
 const lastUpdated = document.getElementById("lastUpdated");
 const connectionStatus = document.getElementById("connectionStatus");
-const refreshButton = document.getElementById("refreshButton");
 
 let isLoading = false;
 
@@ -151,7 +150,6 @@ async function loadDevices() {
     if (isLoading) return;
 
     isLoading = true;
-    refreshButton.disabled = true;
 
     try {
 
@@ -180,13 +178,8 @@ async function loadDevices() {
     } finally {
 
         isLoading = false;
-        refreshButton.disabled = false;
     }
 }
-
-
-// Manual refresh
-refreshButton.addEventListener("click", loadDevices);
 
 
 // Initial load
