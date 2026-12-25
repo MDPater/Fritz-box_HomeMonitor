@@ -32,7 +32,11 @@ function formatTimestamp(timestamp) {
 
     if (Number.isNaN(date.getTime())) return "Unknown";
 
-    return date.toLocaleString();
+    return date.toLocaleString("de-DE", {
+        timeZone: "Europe/Berlin",
+        dateStyle: "short",
+        timeStyle: "medium"
+    });
 }
 
 
@@ -79,8 +83,6 @@ function createDeviceCard(device) {
     const fields = [
         ["IP Address", device.ip],
         ["MAC Address", device.mac],
-        ["Connection", device.interfaceType],
-        ["Address Source", device.addressSource]
     ];
 
     fields.forEach(([label, value]) => {

@@ -1,51 +1,38 @@
 /*
-
-Start and keep run the website
-
-display JSON from jsonParser.js
-
-*/
-/*
  * Web Server
  *
  * Serves the frontend and provides API endpoints
  * for device and connection history data.
  */
 
-import "dotenv/config";
 import express from "express";
 import { readFile } from "node:fs/promises";
-import { startPolling } from "./jsonParser.js";
-
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// Paths
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Data files
 const DEVICES_FILE = path.join(__dirname, "../data/devices.json");
 const HISTORY_FILE = path.join(__dirname, "../data/history.json");
 
-// Frontend
 const PUBLIC_DIR = path.join(__dirname, "../public");
 const INDEX_FILE = path.join(PUBLIC_DIR, "index.html");
 
 // Configuration
 const app = express();
-const PORT = Number(process.env.WEB_PORT) || 3000;
+const PORT = 3000;
 
 
-// Serve frontend files (CSS, JS, images)
+// Serve frontend
 app.use(express.static(PUBLIC_DIR));
 
-// Homepage
 app.get("/", (req, res) => {
     res.sendFile(INDEX_FILE);
 });
 
 
-// Read JSON file
+// Read JSON files
 async function readJSON(file, fallback = null) {
     try {
         const content = await readFile(file, "utf-8");
@@ -63,7 +50,6 @@ async function readJSON(file, fallback = null) {
 
 // API: Current devices
 app.get("/api/devices", async (req, res) => {
-
     try {
         const data = await readJSON(DEVICES_FILE);
 
@@ -72,6 +58,7 @@ app.get("/api/devices", async (req, res) => {
 
     } catch (error) {
         console.error("[WEB] Could not read devices.json:", error.message);
+
         res.status(503).json({
             error: "Device data currently unavailable."
         });
@@ -81,7 +68,6 @@ app.get("/api/devices", async (req, res) => {
 
 // API: Connection history
 app.get("/api/history", async (req, res) => {
-
     try {
         const data = await readJSON(HISTORY_FILE, {
             events: []
@@ -92,6 +78,7 @@ app.get("/api/history", async (req, res) => {
 
     } catch (error) {
         console.error("[WEB] Could not read history.json:", error.message);
+
         res.status(500).json({
             error: "Could not load connection history."
         });
@@ -99,25 +86,16 @@ app.get("/api/history", async (req, res) => {
 });
 
 
-// Start server
-const server = app.listen(PORT, () => {
+// Start web server
+export function startServer() {
+    return new Promise((resolve, reject) => {
+        const server = app.listen(PORT, '0.0.0.0');
 
-    console.log(`[WEB] Server running at http://localhost:${PORT}`);
+        server.once("error", reject);
 
-    startPolling();
-});
-
-
-// Graceful shutdown
-function shutdown() {
-
-    console.log("\n[WEB] Shutting down...");
-
-    server.close(() => {
-        console.log("[WEB] Server stopped.");
-        process.exit(0);
+        server.once("listening", () => {
+            console.log(`[WEB] Server running at http://localhost:${PORT}`);
+            resolve(server);
+        });
     });
 }
-
-process.on("SIGINT", shutdown);
-process.on("SIGTERM", shutdown);

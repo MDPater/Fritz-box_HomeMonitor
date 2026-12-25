@@ -126,8 +126,6 @@ export async function pollDevices() {
     await saveDevices(parsedData);
 
     console.log("[POLL] Poll completed.");
-    console.log(`[POLL] Registered: ${parsedData.totalRegistered}`);
-    console.log(`[POLL] Included: ${parsedData.totalIncluded}`);
 
     return parsedData;
 }
