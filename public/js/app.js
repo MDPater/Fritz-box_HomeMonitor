@@ -17,6 +17,10 @@ const totalRegistered = document.getElementById("totalRegistered");
 const totalIncluded = document.getElementById("totalIncluded");
 const totalOnline = document.getElementById("totalOnline");
 
+const refreshButton = document.getElementById("refreshButton");
+const refreshIcon = document.getElementById("refreshIcon");
+const refreshText = document.getElementById("refreshText");
+
 const lastUpdated = document.getElementById("lastUpdated");
 const connectionStatus = document.getElementById("connectionStatus");
 
@@ -186,6 +190,45 @@ async function loadDevices() {
 
 // Initial load
 loadDevices();
+
+// Manually trigger device polling
+async function refreshDevices() {
+
+    if (isLoading) return;
+
+    refreshButton.disabled = true;
+    refreshIcon.classList.add("spinning");
+    refreshText.textContent = "Refreshing...";
+
+    try {
+
+        const response = await fetch("/api/poll", {
+            method: "POST"
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        // Reload device data after polling finishes
+        await loadDevices();
+
+    } catch (error) {
+
+        console.error("[WEB] Manual refresh failed:", error);
+
+    } finally {
+
+        refreshButton.disabled = false;
+        refreshIcon.classList.remove("spinning");
+        refreshText.textContent = "Refresh";
+
+    }
+}
+
+
+// Manual refresh button
+refreshButton.addEventListener("click", refreshDevices);
 
 
 // Automatic refresh

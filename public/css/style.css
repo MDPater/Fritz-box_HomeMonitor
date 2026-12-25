@@ -93,3 +93,35 @@ footer {
         font-size: 1.7rem;
     }
 }
+
+/* Refresh Button */
+#refreshButton {
+    min-width: 105px;
+    transition: all 0.2s ease;
+}
+
+#refreshIcon {
+    display: inline-block;
+    font-size: 1.1rem;
+    margin-right: 4px;
+}
+
+#refreshButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Refresh Animation */
+.spinning {
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

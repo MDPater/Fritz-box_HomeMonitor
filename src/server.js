@@ -9,6 +9,7 @@ import express from "express";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { pollDevices } from "../src/jsonParser.js"
 
 // Paths
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -83,6 +84,29 @@ app.get("/api/history", async (req, res) => {
             error: "Could not load connection history."
         });
     }
+});
+
+app.post("/api/poll", async (req, res) => {
+
+    try {
+
+        await pollDevices();
+
+        res.json({
+            success: true
+        });
+
+    } catch (error) {
+
+        console.error("[WEB] Manual poll failed:", error);
+
+        res.status(500).json({
+            success: false,
+            error: "Polling failed"
+        });
+
+    }
+
 });
 
 
